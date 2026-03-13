@@ -1,0 +1,304 @@
+/* --- VARIABLES Y BASES --- */
+:root {
+    --primary: #e63946;
+    --dark: #050505;
+    --grey: #121212;
+    --light: #f1f1f1;
+    --card-hover: #1a1a1a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background-color: var(--dark);
+    color: var(--light);
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+h1, h2, .logo { font-family: 'Archivo Black', sans-serif; }
+
+/* --- NAVBAR --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background: rgba(0,0,0,0.95);
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid #111;
+}
+
+.logo { font-size: 1.5rem; letter-spacing: 2px; color: white; text-transform: uppercase; }
+.logo span { color: var(--primary); }
+
+.nav-links { display: flex; list-style: none; gap: 25px; align-items: center; }
+.nav-links a { color: white; text-decoration: none; font-size: 0.8rem; text-transform: uppercase; transition: 0.3s; font-weight: bold; }
+.nav-links a:hover { color: var(--primary); }
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    background: linear-gradient(rgba(0,0,0,0.85), rgba(0,0,0,0.95)), 
+                url('https://images.unsplash.com/photo-1571266028243-3716f02d2d2e?auto=format&fit=crop&w=1920');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero h1 { font-size: clamp(2.5rem, 8vw, 5.5rem); line-height: 0.9; margin-bottom: 10px; }
+.highlight { color: var(--primary); }
+
+.hero-content p {
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 20px auto 40px auto;
+    color: #bbb;
+}
+
+.hero-btns { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+
+.btn-main { background: var(--primary); color: white; padding: 16px 35px; text-decoration: none; font-weight: bold; border: none; cursor: pointer; border-radius: 4px; transition: 0.3s; text-transform: uppercase; font-size: 0.85rem; }
+.btn-sec { border: 2px solid white; color: white; padding: 14px 35px; text-decoration: none; font-weight: bold; border-radius: 4px; transition: 0.3s; text-transform: uppercase; font-size: 0.85rem; }
+
+.btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(230, 57, 70, 0.3); }
+.btn-sec:hover { background: white; color: black; }
+
+/* --- FILOSOFÍA (VISIÓN) --- */
+.vision {
+    padding: 120px 10% !important;
+    background: #080808;
+    text-align: center;
+}
+
+.vision h2 { font-size: 2.5rem; margin-bottom: 30px; letter-spacing: -1px; }
+
+.vision p {
+    font-size: 1.3rem;
+    font-style: italic;
+    color: #ddd;
+    max-width: 850px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+/* --- MANAGEMENT (SERVICES) --- */
+.services { padding: 100px 5%; background: var(--dark); }
+.title-section { text-align: center; font-size: 2.5rem; margin-bottom: 60px; text-transform: uppercase; letter-spacing: 2px; }
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: stretch; /* Esto hace que todas midan lo mismo de alto */
+}
+
+.s-card {
+    background: #0f0f0f;
+    border: 1px solid #1a1a1a;
+    padding: 40px 30px;
+    border-radius: 12px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Refuerza la altura uniforme */
+    transition: 0.4s ease;
+}
+
+.s-card i {
+    font-size: 2.5rem;
+    color: #e63946 !important; /* Rojo ROELA Records */
+    margin-bottom: 20px;
+}
+
+.s-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.25rem;
+    color: #fff;
+}
+
+.s-card p {
+    color: #888;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.s-card:hover {
+    border-color: var(--primary);
+    background: #121212;
+    transform: translateY(-10px);
+}
+
+/* --- ROSTER (ARTISTAS) --- */
+.roster { padding: 100px 5%; }
+.artist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; max-width: 1200px; margin: auto; }
+
+.artist-card {
+    height: 500px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #0a0a0a 0%, #151515 100%);
+}
+
+.artist-img {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    filter: grayscale(100%) brightness(0.5);
+    transition: 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.artist-card:hover .artist-img { filter: grayscale(0%) brightness(0.7); transform: scale(1.05); }
+
+.artist-info {
+    position: absolute;
+    bottom: 0;
+    padding: 40px 30px;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+}
+
+/* --- DEMO DROP (FORMULARIO) --- */
+.demo-drop { padding: 100px 5%; background: #080808; }
+.form-container { max-width: 600px; margin: auto; text-align: center; }
+
+input, textarea {
+    width: 100%;
+    background: #111;
+    border: 1px solid #222;
+    color: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 4px;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus { outline: none; border-color: var(--primary); background: #151515; }
+
+/* --- FOOTER --- */
+footer { border-top: 1px solid #222; }
+
+.faq-section {
+    padding: 100px 5%;
+    background: #050505;
+}
+
+.faq-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.faq-item {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #111;
+    transition: 0.3s;
+}
+
+.faq-item:hover {
+    border-color: var(--primary);
+}
+
+.faq-item h3 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.faq-item p {
+    color: #888;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+/* Efecto de revelado */
+.reveal-hidden {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Brillo neón para el logo */
+.logo:hover {
+    text-shadow: 0 0 10px rgba(230, 57, 70, 0.8), 0 0 20px rgba(230, 57, 70, 0.4);
+    transition: 0.4s;
+}
+
+/* Subrayado animado para el menú */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary);
+    transition: 0.3s ease-in-out;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* El icono se levanta y brilla al pasar el mouse */
+.s-card:hover i {
+    transform: scale(1.2) rotate(-5deg);
+    color: #ff4d5a !important;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efecto de borde brillante en la tarjeta */
+.s-card {
+    transition: all 0.4s ease;
+    border: 1px solid #1a1a1a;
+}
+
+.s-card:hover {
+    box-shadow: 0 0 25px rgba(230, 57, 70, 0.15);
+    border-color: rgba(230, 57, 70, 0.5);
+}
+
+/* Añade esto a tu .hero h1 */
+.hero h1 {
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+/* Añade esto a tu .hero-content p */
+.hero-content p {
+    animation: fadeInUp 1.2s ease-out 0.3s forwards;
+    opacity: 0; /* Empieza invisible para la animación */
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
